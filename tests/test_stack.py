@@ -1,6 +1,6 @@
 import pytest
 
-from algo_lab.stack import Stack
+from algo_lab.stack import EmptyStackError, Stack
 
 
 def test_stack_empty():
@@ -47,12 +47,12 @@ def test_stack_bool():
 
 def test_stack_pop_empty():
     stack = Stack()
-    with pytest.raises(IndexError):
+    with pytest.raises(EmptyStackError):
         stack.pop()
 
 def test_stack_peek_empty():
     stack = Stack()
-    with pytest.raises(IndexError):
+    with pytest.raises(EmptyStackError):
         stack.peek()
 
 def test_stack_different_types():
@@ -67,8 +67,3 @@ def test_stack_different_types():
     assert stack.pop() == -100
     assert stack.pop() == 1.5
     assert stack.pop() == "10"
-
-
-
-
-    
